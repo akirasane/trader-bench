@@ -27,7 +27,7 @@ ext.commands.getAll().then((all) => {
 const currentTab = async () => (await ext.tabs.query({ active: true, currentWindow: true }))[0];
 
 $("go").onclick = async () => {
-  if (armed) await ext.runtime.sendMessage({ type: "clicker:stop" });
+  if (armed) await ext.runtime.sendMessage({ type: "clicker:stop", tabId: (await currentTab()).id });
   else {
     await saveLimits();
     const tab = await currentTab();
@@ -40,17 +40,19 @@ $("go").onclick = async () => {
 async function refresh() {
   try {
     const tab = await currentTab();
-    const c = await ext.runtime.sendMessage({ type: "clicker:get" });
-    armed = !!c && !c.error && c.state !== "stopped";
+    const tabs = await ext.runtime.sendMessage({ type: "clicker:get" });
+    const c = tabs?.[tab?.id];
+    const others = Object.values(tabs ?? {}).filter((s) => s.tabId !== tab?.id && s.state !== "stopped").length;
+    armed = !!c && c.state !== "stopped";
     const here = TRADE.test(tab?.url ?? "");
     $("go").textContent = armed ? "หยุด (Stop)" : "เริ่ม (Start)";
     $("go").disabled = !armed && !here;
     const left = armed ? Math.max(0, Math.ceil((c.deadline - Date.now()) / 1000)) : 0;
-    $("cs").textContent = !c ? "หยุดอยู่" : [
-      LABEL[c.state] ?? c.state,
-      `${c.clicks}/${c.max} คลิก`,
+    $("cs").textContent = [
+      LABEL[c?.state ?? "stopped"] ?? c.state,
+      c && `${c.clicks}/${c.max} คลิก`,
       armed && `เหลือ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`,
-      armed && c.tabId !== tab?.id && `แท็บอื่น: ${c.title}`,
+      others && `เปิดอยู่อีก ${others} แท็บ`,
       armed && c.hidden && "แท็บถูกซ่อน อาจช้า",
     ].filter(Boolean).join(" · ");
     $("cr").textContent = !armed && !here ? "เปิดหน้า pathofexile.com/trade2/search ก่อน" : c?.reason ?? "";

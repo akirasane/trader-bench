@@ -21,4 +21,4 @@
 | Convert only to show and compare; never rewrite saved prices | a rate is a market mid price, not what a listing costs. Watch samples keep the Divine value of their own round so a rate move does not rewrite history; auto-close ignores rates |
 | Groups are slot-first, three levels at most (`Slot / Build / Feature`) | slot comes from the URL category and is always right; build and feature are guesses shown in a preview first. Deeper levels are a job for the stat filter. See GROUPS.md |
 | Runner scope stores group path prefixes, not link ids | a chosen parent keeps covering links added later; renamed or deleted groups show a warning instead of silently running less |
-| Auto-click is opt-in, one tab, no page changes, standalone | user's choice despite the ToS ban risk; no detection evasion is added; see AUTO-CLICK.md |
+| Auto-click is opt-in, per tab, no page changes, standalone | user's choice despite the ToS ban risk; no detection evasion is added; see AUTO-CLICK.md |

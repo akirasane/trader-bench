@@ -68,31 +68,35 @@ describe("clicker background", () => {
     expect(toTab).not.toHaveBeenCalled();
   });
 
-  it("keeps only one tab armed", async () => {
+  it("arms and stops each tab on its own", async () => {
     await Promise.all([ask({ type: "clicker:start", tabId: 1 }), ask({ type: "clicker:start", tabId: 2 })]);
-    expect(toTab).toHaveBeenCalledWith(1, expect.objectContaining({ type: "clicker:stop" }));
-    expect(session.clicker.tabId).toBe(2);
+    expect(session.clickers[1].state).toBe("waiting");
+    expect(session.clickers[2].state).toBe("waiting");
+    await ask({ type: "clicker:stop", tabId: 1 });
+    expect(session.clickers[1].state).toBe("stopped");
+    expect(session.clickers[2].state).toBe("waiting");
+    expect(toTab).not.toHaveBeenCalledWith(2, expect.objectContaining({ type: "clicker:stop" }));
   });
 
-  it("stops when the armed tab closes or reloads, and ignores other tabs", async () => {
+  it("keeps state per tab on reload and close", async () => {
     await ask({ type: "clicker:start", tabId: 1 });
     fire("message", { type: "clicker:state", state: "stopped" }, { tab: { id: 5 } }, () => {});
     await flush();
-    expect(session.clicker.state).toBe("waiting");
+    expect(session.clickers[1].state).toBe("waiting");
     fire("message", { type: "clicker:ready" }, { tab: { id: 1 } }, () => {});
     await flush();
-    expect(session.clicker.state).toBe("stopped");
-    await ask({ type: "clicker:start", tabId: 1 });
+    expect(session.clickers[1].state).toBe("stopped");
     fire("removed", 1);
     await flush();
-    expect(session.clicker.state).toBe("stopped");
+    expect(session.clickers[1]).toBeUndefined();
   });
 
-  it("stops from the shortcut", async () => {
+  it("stops every tab from the shortcut", async () => {
     await ask({ type: "clicker:start", tabId: 1 });
+    await ask({ type: "clicker:start", tabId: 2 });
     fire("command", "clicker-stop");
     await flush();
-    expect(session.clicker.state).toBe("stopped");
+    expect(Object.values(session.clickers).map((c: any) => c.state)).toEqual(["stopped", "stopped"]);
   });
 });
 
@@ -103,7 +107,7 @@ describe("bridge", () => {
     await flush();
     expect(sockets).toHaveLength(1);
     fire("changed", { clickerLimits: {} }, "local");
-    fire("changed", { clicker: {} }, "session");
+    fire("changed", { clickers: {} }, "session");
     expect(sockets[0].close).not.toHaveBeenCalled();
     fire("changed", { token: {} }, "local");
     expect(sockets[0].close).toHaveBeenCalled();
