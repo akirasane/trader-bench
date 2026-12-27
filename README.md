@@ -1,4 +1,4 @@
-# PoE2 Bench
+# Trader Bench
 
 Windows desktop app (Tauri v2 + React + TypeScript + Tailwind v4, Rust core) for managing and opening
 Path of Exile 2 trade search links: Library, Runner (batched tab opening, schedule, Rune scripts),
