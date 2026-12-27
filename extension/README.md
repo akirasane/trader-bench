@@ -3,6 +3,11 @@
 Lets the desktop app confirm that each opened link became a tab, and close them all.
 It connects only to `ws://127.0.0.1:47219` and needs the secret token shown in the app.
 
+## Auto-click (standalone)
+The popup can auto-click "Travel to Hideout" on a trade search tab. No app or token needed: load this folder (see "Install by hand"), open a trade search, press Start. See `docs/AUTO-CLICK.md`.
+
+**Automated clicking breaks GGG's Terms of Use and can get your account banned.**
+
 ## Install
 Easiest: in the app, Runner → "ติดตั้ง extension" copies these files to the app data folder, opens your browser's extensions page and lists the steps.
 

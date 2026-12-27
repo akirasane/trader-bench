@@ -1,4 +1,6 @@
 // Cross-browser (Chrome/Edge/Opera/GX/Firefox, MV3). Only talks to the local PoE2 Bench app.
+// Chrome loads the auto-clicker here; Firefox lists it in manifest.json "background.scripts".
+if (typeof importScripts === "function") importScripts("clicker-bg.js");
 const ext = globalThis.browser ?? globalThis.chrome;
 const PORT = 47219;
 const norm = (u) => { try { const x = new URL(u); return x.origin + x.pathname.replace(/\/$/, "") + x.search; } catch { return u; } };
@@ -71,7 +73,8 @@ ext.runtime.onMessage.addListener((m, sender, reply) => {
     .map((p) => ({ id: p.id, amount: p.amount, currency: p.currency.slice(0, 60) }));
   send({ type: "prices", url, prices: items.slice(0, 3).map(({ amount, currency }) => ({ amount, currency })), items });
 });
-ext.storage.onChanged.addListener(() => { if (ws) ws.close(); connect(); });
+// Reconnect only when the token changes: the clicker also writes to storage.
+ext.storage.onChanged.addListener((changes, area) => { if (area !== "local" || !changes.token) return; if (ws) ws.close(); connect(); });
 ext.alarms.create("reconnect", { periodInMinutes: 0.5 });
 ext.alarms.onAlarm.addListener(connect);
 connect();

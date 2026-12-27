@@ -1,10 +1,41 @@
 <!doctype html>
 <meta charset="utf-8">
-<body style="width:340px;font:13px system-ui;padding:10px;background:#0b0b0b;color:#ede9e1">
-<b>PoE2 Bench Bridge</b>
-<p>วาง token จากแอป (แท็บ Runner → Browser bridge)</p>
-<input id="t" style="width:100%;box-sizing:border-box;height:32px" placeholder="token">
-<button id="s" style="margin-top:8px;height:32px;width:100%;background:#ff5b1f;border:0">บันทึก</button>
-<p id="m"></p>
-<p id="st" style="color:#b5b1aa"></p>
+<style>
+  body { width: 340px; margin: 0; padding: 12px; font: 13px system-ui; background: #0b0b0b; color: #ede9e1; }
+  header { display: flex; gap: 8px; align-items: center; font-weight: 700; }
+  section { border-top: 1px solid #2a2a2a; margin-top: 10px; padding-top: 10px; }
+  input { box-sizing: border-box; height: 32px; width: 100%; background: #121212; color: #ede9e1; border: 1px solid #2a2a2a; padding: 0 8px; }
+  button { margin-top: 8px; height: 32px; width: 100%; background: #ff5b1f; color: #0b0b0b; border: 0; font-weight: 700; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  .limits { display: flex; gap: 8px; margin-top: 8px; }
+  .limits label { flex: 1; }
+  .soft { color: #b5b1aa; }
+  .warn { color: #ff6b6b; }
+  p { margin: 8px 0 0; }
+</style>
+<body>
+<header><img src="icon-32.png" alt="" width="20" height="20">PoE2 Bench</header>
+
+<section>
+  <b>Auto-click · Travel to Hideout</b>
+  <div class="limits">
+    <label class="soft">คลิกสูงสุด (1–200)<input id="max" type="number" min="1" max="200"></label>
+    <label class="soft">หยุดเองใน นาที (1–240)<input id="min" type="number" min="1" max="240"></label>
+  </div>
+  <button id="go">เริ่ม (Start)</button>
+  <p id="cs"></p>
+  <p id="cr" class="soft"></p>
+  <p class="soft">Esc ในหน้าเว็บ หรือ <span id="key">Alt+Shift+X</span> = หยุด · ให้แท็บมองเห็นได้ ไม่งั้นช้า</p>
+  <p class="warn">Auto-click ผิด Terms of Use ของ GGG · บัญชีอาจถูกแบน</p>
+</section>
+
+<section>
+  <b>Desktop app (ไม่บังคับ)</b>
+  <p class="soft">วาง token จากแอป (แท็บ Runner → Browser bridge)</p>
+  <input id="t" placeholder="token">
+  <button id="s">บันทึก</button>
+  <p id="m"></p>
+  <p id="st" class="soft"></p>
+</section>
 <script src="popup.js"></script>
+</body>

@@ -7,6 +7,8 @@
 - Price watch end to end: alert, dedupe and auto-close against a live run.
 - Auto-update from an older installed version.
 
+- Auto-click on the live site: button text (travel, whisper, "teleport anyway?"), row `data-id`, error toast markup, normal and live search.
+
 ## Open work
 - Currency rates are built (CURRENCY.md) but the poe.ninja request and the Currency tab have not been exercised against the live endpoint or compared with the design in the real app.
 - Master tab: rename entries in place (only add, archive, delete, set default today). Alias editing is add/delete.
