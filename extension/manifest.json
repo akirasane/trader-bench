@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PoE2 Bench Bridge",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Optional auto-click of Travel to Hideout on PoE2 trade pages, and a local bridge (127.0.0.1) to the PoE2 Bench desktop app.",
   "permissions": [
     "tabs",
