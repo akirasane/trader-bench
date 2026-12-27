@@ -8,6 +8,7 @@
 | [MASTER-DATA.md](MASTER-DATA.md) | Master data: what is master, rules, seeding, new-season flow |
 | [GROUPS.md](GROUPS.md) | Group scheme (Slot / Build / Feature), Library tree, Runner scope, auto sub-grouping |
 | [CURRENCY.md](CURRENCY.md) | Currency rates from poe.ninja: source, cache, refresh, how they feed price comparison and watch |
+| [AUTO-CLICK.md](AUTO-CLICK.md) | Extension auto-click: behaviour, limits, shortcuts, risk |
 | [BRIDGE.md](BRIDGE.md) | Browser extension ↔ app protocol, security model, install |
 | [PRICE-WATCH.md](PRICE-WATCH.md) | Price saving, baseline, alerts, auto-close rules |
 | [RUNNER.md](RUNNER.md) | Opener behaviour that must be preserved (batches, breaks, schedule, scripts) |

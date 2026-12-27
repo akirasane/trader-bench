@@ -56,6 +56,7 @@ export default function App() {
     <div className="flex min-h-screen">
       <aside className="w-52 shrink-0 border-r border-bone/15 bg-panel flex flex-col sticky top-0 h-screen">
         <div className="px-5 pt-6 pb-5 border-b border-bone/15">
+          <img src="/logo.svg" alt="" width={32} height={32} className="mb-3" />
           <h1 className="font-display text-[30px] leading-none text-accent uppercase">PoE2<br />Bench</h1>
         </div>
         <nav className="flex flex-col py-2" role="tablist" aria-orientation="vertical">

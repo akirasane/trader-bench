@@ -1,6 +1,6 @@
 # Browser bridge
 
-Optional MV3 extension (`extension/`, Chrome-family and Firefox). It confirms that opened links became tabs, closes tabs, reads listing prices and reports the active tab. It talks only to the app on `127.0.0.1`.
+Optional MV3 extension (`extension/`, Chrome-family and Firefox). It confirms that opened links became tabs, closes tabs, reads listing prices and reports the active tab. It talks only to the app on `127.0.0.1`. The same extension also has a standalone auto-click that does not use the bridge (AUTO-CLICK.md).
 
 ## Connection
 `ws://127.0.0.1:47219/?token=<secret>`. The app accepts a connection only if **both**:
